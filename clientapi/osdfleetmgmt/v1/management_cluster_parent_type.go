@@ -24,8 +24,8 @@ package v1 // github.com/openshift-online/ocm-api-model/clientapi/osdfleetmgmt/v
 // ManagementClusterParent reference settings of the cluster.
 type ManagementClusterParent struct {
 	fieldSet_ []bool
-	clusterId string
 	href      string
+	id        string
 	kind      string
 	name      string
 }
@@ -43,35 +43,12 @@ func (o *ManagementClusterParent) Empty() bool {
 	return true
 }
 
-// ClusterId returns the value of the 'cluster_id' attribute, or
-// the zero value of the type if the attribute doesn't have a value.
-//
-// Parent Cluster ID
-func (o *ManagementClusterParent) ClusterId() string {
-	if o != nil && len(o.fieldSet_) > 0 && o.fieldSet_[0] {
-		return o.clusterId
-	}
-	return ""
-}
-
-// GetClusterId returns the value of the 'cluster_id' attribute and
-// a flag indicating if the attribute has a value.
-//
-// Parent Cluster ID
-func (o *ManagementClusterParent) GetClusterId() (value string, ok bool) {
-	ok = o != nil && len(o.fieldSet_) > 0 && o.fieldSet_[0]
-	if ok {
-		value = o.clusterId
-	}
-	return
-}
-
 // Href returns the value of the 'href' attribute, or
 // the zero value of the type if the attribute doesn't have a value.
 //
 // Reference link to internal parent cluster
 func (o *ManagementClusterParent) Href() string {
-	if o != nil && len(o.fieldSet_) > 1 && o.fieldSet_[1] {
+	if o != nil && len(o.fieldSet_) > 0 && o.fieldSet_[0] {
 		return o.href
 	}
 	return ""
@@ -82,9 +59,32 @@ func (o *ManagementClusterParent) Href() string {
 //
 // Reference link to internal parent cluster
 func (o *ManagementClusterParent) GetHref() (value string, ok bool) {
-	ok = o != nil && len(o.fieldSet_) > 1 && o.fieldSet_[1]
+	ok = o != nil && len(o.fieldSet_) > 0 && o.fieldSet_[0]
 	if ok {
 		value = o.href
+	}
+	return
+}
+
+// Id returns the value of the 'id' attribute, or
+// the zero value of the type if the attribute doesn't have a value.
+//
+// OSD Fleet Manager ID of the parent service cluster, not its clusters_mgmt cluster ID.
+func (o *ManagementClusterParent) Id() string {
+	if o != nil && len(o.fieldSet_) > 1 && o.fieldSet_[1] {
+		return o.id
+	}
+	return ""
+}
+
+// GetId returns the value of the 'id' attribute and
+// a flag indicating if the attribute has a value.
+//
+// OSD Fleet Manager ID of the parent service cluster, not its clusters_mgmt cluster ID.
+func (o *ManagementClusterParent) GetId() (value string, ok bool) {
+	ok = o != nil && len(o.fieldSet_) > 1 && o.fieldSet_[1]
+	if ok {
+		value = o.id
 	}
 	return
 }
