@@ -22,8 +22,8 @@ package v1 // github.com/openshift-online/ocm-api-model/clientapi/osdfleetmgmt/v
 // ManagementClusterParent reference settings of the cluster.
 type ManagementClusterParentBuilder struct {
 	fieldSet_ []bool
-	clusterId string
 	href      string
+	id        string
 	kind      string
 	name      string
 }
@@ -48,22 +48,22 @@ func (b *ManagementClusterParentBuilder) Empty() bool {
 	return true
 }
 
-// ClusterId sets the value of the 'cluster_id' attribute to the given value.
-func (b *ManagementClusterParentBuilder) ClusterId(value string) *ManagementClusterParentBuilder {
-	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 4)
-	}
-	b.clusterId = value
-	b.fieldSet_[0] = true
-	return b
-}
-
 // Href sets the value of the 'href' attribute to the given value.
 func (b *ManagementClusterParentBuilder) Href(value string) *ManagementClusterParentBuilder {
 	if len(b.fieldSet_) == 0 {
 		b.fieldSet_ = make([]bool, 4)
 	}
 	b.href = value
+	b.fieldSet_[0] = true
+	return b
+}
+
+// Id sets the value of the 'id' attribute to the given value.
+func (b *ManagementClusterParentBuilder) Id(value string) *ManagementClusterParentBuilder {
+	if len(b.fieldSet_) == 0 {
+		b.fieldSet_ = make([]bool, 4)
+	}
+	b.id = value
 	b.fieldSet_[1] = true
 	return b
 }
@@ -97,8 +97,8 @@ func (b *ManagementClusterParentBuilder) Copy(object *ManagementClusterParent) *
 		b.fieldSet_ = make([]bool, len(object.fieldSet_))
 		copy(b.fieldSet_, object.fieldSet_)
 	}
-	b.clusterId = object.clusterId
 	b.href = object.href
+	b.id = object.id
 	b.kind = object.kind
 	b.name = object.name
 	return b
@@ -111,8 +111,8 @@ func (b *ManagementClusterParentBuilder) Build() (object *ManagementClusterParen
 		object.fieldSet_ = make([]bool, len(b.fieldSet_))
 		copy(object.fieldSet_, b.fieldSet_)
 	}
-	object.clusterId = b.clusterId
 	object.href = b.href
+	object.id = b.id
 	object.kind = b.kind
 	object.name = b.name
 	return
