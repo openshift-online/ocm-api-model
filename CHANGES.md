@@ -2,6 +2,10 @@
 
 This document describes the relevant changes between releases of the API model.
 
+## 0.0.476 Dec 22 2026
+- ROSAENG-78467 | feat: add ClusterRestore
+- ROSAENG-76047 | chore: introduce boilerplate and add Focaccia ownership
+
 ## 0.0.475 Nov 24 2026
 - feat: add architecture target to cluster upgrade policies
 
