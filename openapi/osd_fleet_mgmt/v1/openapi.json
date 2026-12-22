@@ -985,12 +985,12 @@
       "ManagementClusterParent": {
         "description": "ManagementClusterParent reference settings of the cluster.",
         "properties": {
-          "cluster_id": {
-            "description": "Parent Cluster ID ",
-            "type": "string"
-          },
           "href": {
             "description": "Reference link to internal parent cluster",
+            "type": "string"
+          },
+          "id": {
+            "description": "OSD Fleet Manager ID of the parent service cluster, not its clusters_mgmt cluster ID.",
             "type": "string"
           },
           "kind": {

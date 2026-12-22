@@ -47,8 +47,8 @@ func WriteManagementClusterParent(object *ManagementClusterParent, stream *jsoni
 		if count > 0 {
 			stream.WriteMore()
 		}
-		stream.WriteObjectField("cluster_id")
-		stream.WriteString(object.clusterId)
+		stream.WriteObjectField("href")
+		stream.WriteString(object.href)
 		count++
 	}
 	present_ = len(object.fieldSet_) > 1 && object.fieldSet_[1]
@@ -56,8 +56,8 @@ func WriteManagementClusterParent(object *ManagementClusterParent, stream *jsoni
 		if count > 0 {
 			stream.WriteMore()
 		}
-		stream.WriteObjectField("href")
-		stream.WriteString(object.href)
+		stream.WriteObjectField("id")
+		stream.WriteString(object.id)
 		count++
 	}
 	present_ = len(object.fieldSet_) > 2 && object.fieldSet_[2]
@@ -103,13 +103,13 @@ func ReadManagementClusterParent(iterator *jsoniter.Iterator) *ManagementCluster
 			break
 		}
 		switch field {
-		case "cluster_id":
-			value := iterator.ReadString()
-			object.clusterId = value
-			object.fieldSet_[0] = true
 		case "href":
 			value := iterator.ReadString()
 			object.href = value
+			object.fieldSet_[0] = true
+		case "id":
+			value := iterator.ReadString()
+			object.id = value
 			object.fieldSet_[1] = true
 		case "kind":
 			value := iterator.ReadString()

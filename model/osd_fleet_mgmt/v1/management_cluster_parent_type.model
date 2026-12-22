@@ -16,8 +16,8 @@ limitations under the License.
 
 // ManagementClusterParent reference settings of the cluster.
 struct ManagementClusterParent {
-	// Parent Cluster ID 
-	ClusterId String
+	// OSD Fleet Manager ID of the parent service cluster, not its clusters_mgmt cluster ID.
+	Id String
 
 	// Parent Cluster Name
 	Name String
