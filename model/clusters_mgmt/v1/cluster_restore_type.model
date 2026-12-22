@@ -1,0 +1,37 @@
+/*
+Copyright (c) 2026 Red Hat, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+// Representation of a restore of the hosted control plane of a cluster.
+//
+// It is a per-cluster singleton sub-resource, so the identifier of the restore is the
+// identifier of the cluster.
+class ClusterRestore {
+	// Current state of the restore workflow.
+	State ClusterRestoreState
+
+	// Human readable description of the current state of the restore.
+	StateDescription String
+
+	// Identifier of the management cluster where the hosted control plane will be restored.
+	// It can be optionally provided when the restore is created.
+	ManagementCluster String
+
+	// Date and time when the restore was created.
+	CreationTimestamp Date
+
+	// Date and time when the restore was last updated.
+	UpdateTimestamp Date
+}
