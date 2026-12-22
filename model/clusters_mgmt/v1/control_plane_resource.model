@@ -26,6 +26,11 @@ resource ControlPlane {
 		target LogForwarders
 	}
 
+	// Reference to the restore of the control plane.
+	locator Restore {
+		target ClusterRestore
+	}
+
     // Retrieves the details of the control plane
     method Get {
         out Body ControlPlane
