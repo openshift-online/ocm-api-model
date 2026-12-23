@@ -30,4 +30,7 @@ struct Network {
 
 	// Network host prefix which is defaulted to `23` if not specified.
 	HostPrefix Integer
+
+	// OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.
+	OvnConfig OvnConfig
 }

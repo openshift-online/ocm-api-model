@@ -24,6 +24,7 @@ type NetworkBuilder struct {
 	fieldSet_   []bool
 	hostPrefix  int
 	machineCIDR string
+	ovnConfig   *OvnConfigBuilder
 	podCIDR     string
 	serviceCIDR string
 	type_       string
@@ -32,7 +33,7 @@ type NetworkBuilder struct {
 // NewNetwork creates a new builder of 'network' objects.
 func NewNetwork() *NetworkBuilder {
 	return &NetworkBuilder{
-		fieldSet_: make([]bool, 5),
+		fieldSet_: make([]bool, 6),
 	}
 }
 
@@ -52,7 +53,7 @@ func (b *NetworkBuilder) Empty() bool {
 // HostPrefix sets the value of the 'host_prefix' attribute to the given value.
 func (b *NetworkBuilder) HostPrefix(value int) *NetworkBuilder {
 	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 5)
+		b.fieldSet_ = make([]bool, 6)
 	}
 	b.hostPrefix = value
 	b.fieldSet_[0] = true
@@ -62,40 +63,56 @@ func (b *NetworkBuilder) HostPrefix(value int) *NetworkBuilder {
 // MachineCIDR sets the value of the 'machine_CIDR' attribute to the given value.
 func (b *NetworkBuilder) MachineCIDR(value string) *NetworkBuilder {
 	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 5)
+		b.fieldSet_ = make([]bool, 6)
 	}
 	b.machineCIDR = value
 	b.fieldSet_[1] = true
 	return b
 }
 
+// OvnConfig sets the value of the 'ovn_config' attribute to the given value.
+//
+// OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.
+func (b *NetworkBuilder) OvnConfig(value *OvnConfigBuilder) *NetworkBuilder {
+	if len(b.fieldSet_) == 0 {
+		b.fieldSet_ = make([]bool, 6)
+	}
+	b.ovnConfig = value
+	if value != nil {
+		b.fieldSet_[2] = true
+	} else {
+		b.fieldSet_[2] = false
+	}
+	return b
+}
+
 // PodCIDR sets the value of the 'pod_CIDR' attribute to the given value.
 func (b *NetworkBuilder) PodCIDR(value string) *NetworkBuilder {
 	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 5)
+		b.fieldSet_ = make([]bool, 6)
 	}
 	b.podCIDR = value
-	b.fieldSet_[2] = true
+	b.fieldSet_[3] = true
 	return b
 }
 
 // ServiceCIDR sets the value of the 'service_CIDR' attribute to the given value.
 func (b *NetworkBuilder) ServiceCIDR(value string) *NetworkBuilder {
 	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 5)
+		b.fieldSet_ = make([]bool, 6)
 	}
 	b.serviceCIDR = value
-	b.fieldSet_[3] = true
+	b.fieldSet_[4] = true
 	return b
 }
 
 // Type sets the value of the 'type' attribute to the given value.
 func (b *NetworkBuilder) Type(value string) *NetworkBuilder {
 	if len(b.fieldSet_) == 0 {
-		b.fieldSet_ = make([]bool, 5)
+		b.fieldSet_ = make([]bool, 6)
 	}
 	b.type_ = value
-	b.fieldSet_[4] = true
+	b.fieldSet_[5] = true
 	return b
 }
 
@@ -110,6 +127,11 @@ func (b *NetworkBuilder) Copy(object *Network) *NetworkBuilder {
 	}
 	b.hostPrefix = object.hostPrefix
 	b.machineCIDR = object.machineCIDR
+	if object.ovnConfig != nil {
+		b.ovnConfig = NewOvnConfig().Copy(object.ovnConfig)
+	} else {
+		b.ovnConfig = nil
+	}
 	b.podCIDR = object.podCIDR
 	b.serviceCIDR = object.serviceCIDR
 	b.type_ = object.type_
@@ -125,6 +147,12 @@ func (b *NetworkBuilder) Build() (object *Network, err error) {
 	}
 	object.hostPrefix = b.hostPrefix
 	object.machineCIDR = b.machineCIDR
+	if b.ovnConfig != nil {
+		object.ovnConfig, err = b.ovnConfig.Build()
+		if err != nil {
+			return
+		}
+	}
 	object.podCIDR = b.podCIDR
 	object.serviceCIDR = b.serviceCIDR
 	object.type_ = b.type_

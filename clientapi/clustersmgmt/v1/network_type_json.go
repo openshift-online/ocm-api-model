@@ -60,7 +60,16 @@ func WriteNetwork(object *Network, stream *jsoniter.Stream) {
 		stream.WriteString(object.machineCIDR)
 		count++
 	}
-	present_ = len(object.fieldSet_) > 2 && object.fieldSet_[2]
+	present_ = len(object.fieldSet_) > 2 && object.fieldSet_[2] && object.ovnConfig != nil
+	if present_ {
+		if count > 0 {
+			stream.WriteMore()
+		}
+		stream.WriteObjectField("ovn_config")
+		WriteOvnConfig(object.ovnConfig, stream)
+		count++
+	}
+	present_ = len(object.fieldSet_) > 3 && object.fieldSet_[3]
 	if present_ {
 		if count > 0 {
 			stream.WriteMore()
@@ -69,7 +78,7 @@ func WriteNetwork(object *Network, stream *jsoniter.Stream) {
 		stream.WriteString(object.podCIDR)
 		count++
 	}
-	present_ = len(object.fieldSet_) > 3 && object.fieldSet_[3]
+	present_ = len(object.fieldSet_) > 4 && object.fieldSet_[4]
 	if present_ {
 		if count > 0 {
 			stream.WriteMore()
@@ -78,7 +87,7 @@ func WriteNetwork(object *Network, stream *jsoniter.Stream) {
 		stream.WriteString(object.serviceCIDR)
 		count++
 	}
-	present_ = len(object.fieldSet_) > 4 && object.fieldSet_[4]
+	present_ = len(object.fieldSet_) > 5 && object.fieldSet_[5]
 	if present_ {
 		if count > 0 {
 			stream.WriteMore()
@@ -104,7 +113,7 @@ func UnmarshalNetwork(source interface{}) (object *Network, err error) {
 // ReadNetwork reads a value of the 'network' type from the given iterator.
 func ReadNetwork(iterator *jsoniter.Iterator) *Network {
 	object := &Network{
-		fieldSet_: make([]bool, 5),
+		fieldSet_: make([]bool, 6),
 	}
 	for {
 		field := iterator.ReadObject()
@@ -120,18 +129,22 @@ func ReadNetwork(iterator *jsoniter.Iterator) *Network {
 			value := iterator.ReadString()
 			object.machineCIDR = value
 			object.fieldSet_[1] = true
+		case "ovn_config":
+			value := ReadOvnConfig(iterator)
+			object.ovnConfig = value
+			object.fieldSet_[2] = true
 		case "pod_cidr":
 			value := iterator.ReadString()
 			object.podCIDR = value
-			object.fieldSet_[2] = true
+			object.fieldSet_[3] = true
 		case "service_cidr":
 			value := iterator.ReadString()
 			object.serviceCIDR = value
-			object.fieldSet_[3] = true
+			object.fieldSet_[4] = true
 		case "type":
 			value := iterator.ReadString()
 			object.type_ = value
-			object.fieldSet_[4] = true
+			object.fieldSet_[5] = true
 		default:
 			iterator.ReadAny()
 		}
