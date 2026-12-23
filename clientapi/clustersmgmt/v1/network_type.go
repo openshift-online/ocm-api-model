@@ -26,6 +26,7 @@ type Network struct {
 	fieldSet_   []bool
 	hostPrefix  int
 	machineCIDR string
+	ovnConfig   *OvnConfig
 	podCIDR     string
 	serviceCIDR string
 	type_       string
@@ -90,12 +91,35 @@ func (o *Network) GetMachineCIDR() (value string, ok bool) {
 	return
 }
 
+// OvnConfig returns the value of the 'ovn_config' attribute, or
+// the zero value of the type if the attribute doesn't have a value.
+//
+// OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.
+func (o *Network) OvnConfig() *OvnConfig {
+	if o != nil && len(o.fieldSet_) > 2 && o.fieldSet_[2] {
+		return o.ovnConfig
+	}
+	return nil
+}
+
+// GetOvnConfig returns the value of the 'ovn_config' attribute and
+// a flag indicating if the attribute has a value.
+//
+// OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.
+func (o *Network) GetOvnConfig() (value *OvnConfig, ok bool) {
+	ok = o != nil && len(o.fieldSet_) > 2 && o.fieldSet_[2]
+	if ok {
+		value = o.ovnConfig
+	}
+	return
+}
+
 // PodCIDR returns the value of the 'pod_CIDR' attribute, or
 // the zero value of the type if the attribute doesn't have a value.
 //
 // IP address block from which to assign pod IP addresses, for example `10.128.0.0/14`.
 func (o *Network) PodCIDR() string {
-	if o != nil && len(o.fieldSet_) > 2 && o.fieldSet_[2] {
+	if o != nil && len(o.fieldSet_) > 3 && o.fieldSet_[3] {
 		return o.podCIDR
 	}
 	return ""
@@ -106,7 +130,7 @@ func (o *Network) PodCIDR() string {
 //
 // IP address block from which to assign pod IP addresses, for example `10.128.0.0/14`.
 func (o *Network) GetPodCIDR() (value string, ok bool) {
-	ok = o != nil && len(o.fieldSet_) > 2 && o.fieldSet_[2]
+	ok = o != nil && len(o.fieldSet_) > 3 && o.fieldSet_[3]
 	if ok {
 		value = o.podCIDR
 	}
@@ -118,7 +142,7 @@ func (o *Network) GetPodCIDR() (value string, ok bool) {
 //
 // IP address block from which to assign service IP addresses, for example `172.30.0.0/16`.
 func (o *Network) ServiceCIDR() string {
-	if o != nil && len(o.fieldSet_) > 3 && o.fieldSet_[3] {
+	if o != nil && len(o.fieldSet_) > 4 && o.fieldSet_[4] {
 		return o.serviceCIDR
 	}
 	return ""
@@ -129,7 +153,7 @@ func (o *Network) ServiceCIDR() string {
 //
 // IP address block from which to assign service IP addresses, for example `172.30.0.0/16`.
 func (o *Network) GetServiceCIDR() (value string, ok bool) {
-	ok = o != nil && len(o.fieldSet_) > 3 && o.fieldSet_[3]
+	ok = o != nil && len(o.fieldSet_) > 4 && o.fieldSet_[4]
 	if ok {
 		value = o.serviceCIDR
 	}
@@ -141,7 +165,7 @@ func (o *Network) GetServiceCIDR() (value string, ok bool) {
 //
 // The main controller responsible for rendering the core networking components.
 func (o *Network) Type() string {
-	if o != nil && len(o.fieldSet_) > 4 && o.fieldSet_[4] {
+	if o != nil && len(o.fieldSet_) > 5 && o.fieldSet_[5] {
 		return o.type_
 	}
 	return ""
@@ -152,7 +176,7 @@ func (o *Network) Type() string {
 //
 // The main controller responsible for rendering the core networking components.
 func (o *Network) GetType() (value string, ok bool) {
-	ok = o != nil && len(o.fieldSet_) > 4 && o.fieldSet_[4]
+	ok = o != nil && len(o.fieldSet_) > 5 && o.fieldSet_[5]
 	if ok {
 		value = o.type_
 	}

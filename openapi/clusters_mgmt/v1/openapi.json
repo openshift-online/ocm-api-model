@@ -20003,6 +20003,10 @@
             "description": "IP address block from which to assign machine IP addresses, for example `10.0.0.0/16`.",
             "type": "string"
           },
+          "ovn_config": {
+            "description": "OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.",
+            "$ref": "#/components/schemas/OvnConfig"
+          },
           "pod_cidr": {
             "description": "IP address block from which to assign pod IP addresses, for example `10.128.0.0/14`.",
             "type": "string"
@@ -20545,6 +20549,23 @@
           },
           "id": {
             "description": "The organization's ID.",
+            "type": "string"
+          }
+        }
+      },
+      "OvnConfig": {
+        "description": "OVN IPv4 subnet configuration for ROSA HCP clusters using OVNKubernetes.",
+        "properties": {
+          "join_ipv4": {
+            "description": "Internal join subnet IPv4 CIDR.",
+            "type": "string"
+          },
+          "masquerade_ipv4": {
+            "description": "Internal masquerade subnet IPv4 CIDR.",
+            "type": "string"
+          },
+          "transit_ipv4": {
+            "description": "Internal transit switch subnet IPv4 CIDR.",
             "type": "string"
           }
         }
